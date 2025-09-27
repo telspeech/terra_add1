@@ -11,7 +11,7 @@ provider "yandex" {
   zone      = var.yc_zone
   token     = var.yc_token
   cloud_id  = var.yc_cloud_id
-  folder_id = "b1g8r60asks5id3tnddr"
+  folder_id = var.yc_folder_id
 }
 
 //
@@ -19,24 +19,24 @@ provider "yandex" {
 //
 resource "yandex_compute_disk" "disk" {
   name      = "tf-disk"
-  folder_id = "b1g8r60asks5id3tnddr"
+  folder_id = var.yc_folder_id
   type      = "network-ssd"
   zone      = var.yc_zone
   image_id  = var.image_id
-  size      = 20
+  size      = 40
 }
 
 //
 // Create a new Compute Instance
 //
-resource "yandex_compute_instance" "vm" {
-  name        = "tf-vm"
+resource "yandex_compute_instance" "vm1" {
+  name        = "tf-vm1"
   platform_id = "standard-v3"
   zone        = var.yc_zone
 
   resources {
-    cores  = 2
-    memory = 4
+    cores  = 4
+    memory = 8
   }
 
   boot_disk {
@@ -55,7 +55,7 @@ resource "yandex_compute_instance" "vm" {
 
 // Auxiliary resources for Compute Instance
 resource "yandex_vpc_network" "network" {
-  folder_id = "b1g8r60asks5id3tnddr"
+  folder_id = var.yc_folder_id
 }
 
 resource "yandex_vpc_subnet" "subnet" {

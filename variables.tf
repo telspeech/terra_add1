@@ -7,7 +7,7 @@ variable "yc_zone" {
 variable "yc_token" {
   description = "Yandex Cloud OAuth token"
   type        = string
-  default     = ""
+  default     = "y0__xDDlKsQGMHdEyCZjKiFFFOKFkciGP6iuExxh5v8sTR4wuHU"
 }
 
 variable "yc_cloud_id" {
@@ -16,11 +16,11 @@ variable "yc_cloud_id" {
   default     = ""
 }
 
-#variable "yc_folder_id" {
-#  description = "Yandex Cloud folder ID"
-#  type        = string
-#  default     = "b1g8r60asks5id3tnddr"
-#}
+variable "yc_folder_id" {
+  description = "Yandex Cloud folder ID"
+  type        = string
+  default     = "b1g8r60asks5id3tnddr"
+}
 
 variable "image_id" {
   description = "ID of the image to use for the boot disk"
